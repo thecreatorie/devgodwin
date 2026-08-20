@@ -1,0 +1,421 @@
+// FIREDECK — night-stage console aesthetic.
+// Near-black warm ground, hairline borders, mono uppercase labels,
+// each performer card keyed to its fire color via --pc.
+
+.page {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: #0b0806;
+    color: #e9e2d8;
+    font-family: var(--fs-ui, "Space Grotesk", sans-serif);
+    padding: 14px;
+    gap: 12px;
+}
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 4px 6px 0;
+
+    h1 {
+        margin: 0;
+        font-size: 26px;
+        letter-spacing: 0.22em;
+        font-weight: 700;
+        color: #ffb066;
+        text-shadow: 0 0 24px rgba(255, 122, 41, 0.35);
+    }
+
+    p {
+        margin: 2px 0 0;
+        font-family: var(--fs-mono, "IBM Plex Mono", monospace);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        color: rgba(233, 226, 216, 0.45);
+        text-transform: uppercase;
+    }
+}
+
+.transport {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.playBtn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 176, 102, 0.5);
+    background: rgba(255, 122, 41, 0.12);
+    color: #ffb066;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 150ms ease, box-shadow 150ms ease;
+
+    &:hover {
+        background: rgba(255, 122, 41, 0.22);
+        box-shadow: 0 0 18px rgba(255, 122, 41, 0.25);
+    }
+}
+
+.beatDot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffb066;
+    animation: beat-pulse 1s ease-out infinite;
+}
+
+.beatPaused {
+    animation-play-state: paused;
+    opacity: 0.25;
+}
+
+@keyframes beat-pulse {
+    0% {
+        transform: scale(1.5);
+        opacity: 1;
+        box-shadow: 0 0 14px rgba(255, 176, 102, 0.9);
+    }
+    60% {
+        transform: scale(0.8);
+        opacity: 0.35;
+        box-shadow: 0 0 0 rgba(255, 176, 102, 0);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+}
+
+.knob {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 150px;
+
+    span {
+        font-family: var(--fs-mono, "IBM Plex Mono", monospace);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        color: rgba(233, 226, 216, 0.5);
+
+        b {
+            color: #ffb066;
+            font-weight: 500;
+            margin-left: 6px;
+        }
+    }
+
+    input[type="range"] {
+        accent-color: #ff7a29;
+        height: 18px;
+        cursor: pointer;
+    }
+}
+
+.ghostBtn {
+    border: 1px solid rgba(233, 226, 216, 0.2);
+    background: transparent;
+    color: rgba(233, 226, 216, 0.75);
+    font-family: var(--fs-mono, "IBM Plex Mono", monospace);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: border-color 150ms ease, color 150ms ease;
+
+    &:hover {
+        border-color: #ffb066;
+        color: #ffb066;
+    }
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    min-height: 0;
+}
+
+.stageCol {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+}
+
+.viewCard {
+    border: 1px solid rgba(233, 226, 216, 0.09);
+    background: #0d0a08;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.frontCard .canvasWrap {
+    aspect-ratio: 16 / 8;
+}
+
+.topCard .canvasWrap {
+    aspect-ratio: 16 / 9;
+}
+
+.viewHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(233, 226, 216, 0.08);
+
+    h2 {
+        margin: 0;
+        font-family: var(--fs-mono, "IBM Plex Mono", monospace);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+        color: rgba(233, 226, 216, 0.6);
+    }
+
+    > span {
+        font-family: var(--fs-mono, "IBM Plex Mono", monospace);
+        font-size: 10px;
+        color: rgba(233, 226, 216, 0.3);
+        letter-spacing: 0.06em;
+    }
+}
+
+.presets {
+    display: flex;
+    gap: 6px;
+
+    .ghostBtn {
+        padding: 5px 9px;
+    }
+}
+
+.canvasWrap {
+    position: relative;
+    flex: 1;
+    min-height: 220px;
+
+    canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+
+        &:active {
+            cursor: grabbing;
+        }
+    }
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.card {
+    border: 1px solid rgba(233, 226, 216, 0.09);
+    border-left: 3px solid var(--pc);
+    background: #110d0a;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cardHead {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    h3 {
+        margin: 0;
+        font-size: 15px;
+        letter-spacing: 0.18em;
+        font-weight: 600;
+        color: var(--pc);
+    }
+}
+
+.swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--pc);
+    box-shadow: 0 0 10px var(--pc);
+}
+
+.propTag {
+    margin-left: auto;
+    font-family: var(--fs-mono, "IBM Plex Mono", monospace);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: rgba(233, 226, 216, 0.4);
+    border: 1px solid rgba(233, 226, 216, 0.14);
+    padding: 3px 7px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+
+    > span {
+        font-family: var(--fs-mono, "IBM Plex Mono", monospace);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        color: rgba(233, 226, 216, 0.5);
+
+        b {
+            color: var(--pc);
+            font-weight: 500;
+            margin-left: 6px;
+        }
+    }
+
+    select {
+        background: #0b0806;
+        color: #e9e2d8;
+        border: 1px solid rgba(233, 226, 216, 0.18);
+        padding: 9px 10px;
+        font-family: inherit;
+        font-size: 13px;
+        cursor: pointer;
+
+        &:focus {
+            outline: 1px solid var(--pc);
+        }
+    }
+
+    input[type="range"] {
+        accent-color: var(--pc);
+        height: 18px;
+        cursor: pointer;
+    }
+}
+
+.hint {
+    margin: -4px 0 0;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: rgba(233, 226, 216, 0.4);
+}
+
+.row {
+    display: flex;
+    gap: 12px;
+}
+
+.seg {
+    display: flex;
+    border: 1px solid rgba(233, 226, 216, 0.18);
+
+    button {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: rgba(233, 226, 216, 0.55);
+        font-family: var(--fs-mono, "IBM Plex Mono", monospace);
+        font-size: 10.5px;
+        letter-spacing: 0.05em;
+        padding: 8px 6px;
+        cursor: pointer;
+        transition: background 120ms ease, color 120ms ease;
+
+        + button {
+            border-left: 1px solid rgba(233, 226, 216, 0.14);
+        }
+
+        &:hover {
+            color: #e9e2d8;
+        }
+    }
+
+    .segOn {
+        background: color-mix(in srgb, var(--pc) 22%, transparent);
+        color: var(--pc);
+    }
+}
+
+.pos {
+    margin: 0;
+    font-family: var(--fs-mono, "IBM Plex Mono", monospace);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: rgba(233, 226, 216, 0.35);
+}
+
+.footNote {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: rgba(233, 226, 216, 0.35);
+    padding: 0 4px;
+}
+
+@media (min-width: 1100px) {
+    .page {
+        height: 100dvh;
+        overflow: hidden;
+        padding: 16px 20px;
+    }
+
+    .main {
+        flex-direction: row;
+        overflow: hidden;
+    }
+
+    .frontCard {
+        flex: 1.5;
+
+        .canvasWrap {
+            aspect-ratio: auto;
+        }
+    }
+
+    .topCard {
+        flex: 1;
+
+        .canvasWrap {
+            aspect-ratio: auto;
+        }
+    }
+
+    .panel {
+        width: 330px;
+        flex-shrink: 0;
+        overflow-y: auto;
+        padding-right: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .beatDot {
+        animation: none;
+        opacity: 0.6;
+    }
+
+    .playBtn,
+    .ghostBtn,
+    .seg button {
+        transition: none;
+    }
+}
